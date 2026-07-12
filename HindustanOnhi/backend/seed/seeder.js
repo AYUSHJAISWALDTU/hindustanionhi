@@ -396,8 +396,10 @@ const seedDatabase = async () => {
     console.log(`📁 ${createdCategories.length} categories created`);
 
     // Create products
+    // NOTE: use create() (not insertMany) so the pre('save') hook that
+    // computes totalStock from the sizes array actually runs.
     const products = generateProducts(categoryMap);
-    await Product.insertMany(products);
+    await Product.create(products);
     console.log(`🛍️  ${products.length} products created`);
 
     console.log('\n✅ Database seeded successfully!');

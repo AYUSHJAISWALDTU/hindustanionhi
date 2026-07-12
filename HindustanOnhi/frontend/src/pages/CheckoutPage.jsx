@@ -12,8 +12,8 @@ import toast from 'react-hot-toast';
  * CheckoutPage — shipping address, payment method, and order placement
  */
 export default function CheckoutPage() {
-  const { user, updateAddress } = useAuth();
-  const { cart, clearCart } = useCart();
+  const { user, loading: authLoading, updateAddress } = useAuth();
+  const { cart, loading: cartLoading, clearCart } = useCart();
   const navigate = useNavigate();
 
   const [selectedAddress, setSelectedAddress] = useState(null);
@@ -33,11 +33,12 @@ export default function CheckoutPage() {
   });
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       navigate('/login');
       return;
     }
-    if (cart.items?.length === 0) {
+    if (!cartLoading && cart.items?.length === 0) {
       navigate('/cart');
       return;
     }
@@ -46,7 +47,7 @@ export default function CheckoutPage() {
       const defaultAddr = user.addresses.find((a) => a.isDefault) || user.addresses[0];
       setSelectedAddress(defaultAddr);
     }
-  }, [user, cart]);
+  }, [user, authLoading, cart, cartLoading]);
 
   const itemsPrice = cart.totalPrice;
   const shippingPrice = itemsPrice > 999 ? 0 : 99;
@@ -148,7 +149,7 @@ export default function CheckoutPage() {
     }
   };
 
-  if (!user) return null;
+  if (authLoading || !user) return null;
 
   return (
     <div className="checkout-page container">

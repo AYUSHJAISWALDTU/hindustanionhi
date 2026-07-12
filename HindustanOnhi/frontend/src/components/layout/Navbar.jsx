@@ -37,9 +37,12 @@ export default function Navbar() {
       {/* Main Nav */}
       <div className="navbar-main">
         {/* Logo */}
-        <Link to="/" className="navbar-logo" aria-label="Hindustani Odhni — Home">
-          <span className="logo-icon">🪷</span>
-          <span className="logo-text">Hindustan<span>Onhi</span></span>
+        <Link to="/" className="navbar-logo" aria-label="Odhni - Hindustani Paridhan — Home">
+          <img
+            src="/images/odhni-logo.jpg"
+            alt="Odhni - Hindustani Paridhan"
+            className="brand-logo"
+          />
         </Link>
 
         {/* Desktop Links */}
@@ -87,9 +90,12 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`}>
         <div className="mobile-menu-header">
-          <Link to="/" className="navbar-logo" onClick={() => setMobileOpen(false)} aria-label="Hindustani Odhni — Home">
-            <span className="logo-icon">🪷</span>
-            <span className="logo-text">Hindustan<span>Onhi</span></span>
+          <Link to="/" className="navbar-logo" onClick={() => setMobileOpen(false)} aria-label="Odhni - Hindustani Paridhan — Home">
+            <img
+              src="/images/odhni-logo.jpg"
+              alt="Odhni - Hindustani Paridhan"
+              className="brand-logo brand-logo-mobile"
+            />
           </Link>
           <button className="mobile-menu-close" onClick={() => setMobileOpen(false)}>
             <FiX />

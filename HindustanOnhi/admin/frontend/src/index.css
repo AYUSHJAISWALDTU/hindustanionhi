@@ -178,8 +178,11 @@ button {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.sidebar-brand .brand-icon {
-  font-size: 1.6rem;
+.sidebar-brand .sidebar-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm, 6px);
+  object-fit: cover;
   flex-shrink: 0;
 }
 
@@ -188,10 +191,6 @@ button {
   font-weight: 700;
   color: #f1f5f9;
   white-space: nowrap;
-}
-
-.sidebar-brand .brand-text span {
-  color: var(--primary);
 }
 
 .sidebar.collapsed .brand-text,
@@ -725,13 +724,11 @@ textarea.form-control {
   margin-bottom: 28px;
 }
 
-.auth-card .auth-brand h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.auth-card .auth-brand h2 span {
-  color: var(--primary);
+.auth-card .auth-brand-logo {
+  width: 120px;
+  height: auto;
+  border-radius: var(--radius-sm, 6px);
+  margin: 0 auto;
 }
 
 .auth-card .auth-brand p {

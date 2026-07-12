@@ -36,10 +36,12 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
 
       <aside className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
         <div className="sidebar-brand">
-          <span className="brand-icon">🛡️</span>
-          <span className="brand-text">
-            Hindustan<span>Onhi</span>
-          </span>
+          <img
+            src="/images/odhni-logo.jpg"
+            alt="Odhni - Hindustani Paridhan"
+            className="sidebar-logo"
+          />
+          <span className="brand-text">Admin</span>
         </div>
 
         <nav className="sidebar-nav">

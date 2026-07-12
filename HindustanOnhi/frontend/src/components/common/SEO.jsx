@@ -1,10 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 
-const SITE_NAME = 'Hindustani Odhni';
+const SITE_NAME = 'Odhni';
 const BASE_URL = 'https://www.hindustanionhi.com';
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=1200&h=630&fit=crop';
 const DEFAULT_DESCRIPTION =
-  'Shop premium handcrafted Indian ethnic fashion at Hindustani Odhni. Handloom cotton odhnis, silk dupattas, sarees, kurtis, lehengas & festive wear. Free delivery across India.';
+  'Shop premium handcrafted Indian ethnic fashion at Odhni – Hindustani Paridhan. Handloom cotton odhnis, silk dupattas, sarees, kurtis, lehengas & festive wear. Free delivery across India.';
 
 /**
  * SEO — reusable meta & structured data component
@@ -30,7 +30,7 @@ export default function SEO({
   breadcrumbs = null,
   noIndex = false,
 }) {
-  const pageTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Premium Indian Ethnic Fashion`;
+  const pageTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Hindustani Paridhan | Premium Indian Ethnic Fashion`;
   const pageUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
   const pageDescription = description.length > 160 ? description.substring(0, 157) + '...' : description;
 
@@ -38,19 +38,17 @@ export default function SEO({
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: SITE_NAME,
+    name: 'Odhni – Hindustani Paridhan',
     url: BASE_URL,
-    logo: `${BASE_URL}/logo.png`,
+    logo: `${BASE_URL}/images/odhni-logo.jpg`,
     description: 'Premium Indian ethnic fashion brand. Handcrafted sarees, kurtis, lehengas, odhnis & festive wear.',
     sameAs: [
-      'https://www.instagram.com/hindustanionhi',
-      'https://www.facebook.com/hindustanionhi',
-      'https://twitter.com/hindustanionhi',
-      'https://www.pinterest.com/hindustanionhi',
+      'https://www.instagram.com/odhni_hindustani',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-XXXXXXXXXX',
+      telephone: '+91-9910395926',
+      email: 'odhni.hindustani2@gmail.com',
       contactType: 'customer service',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
@@ -151,7 +149,6 @@ export default function SEO({
 
       {/* ─── Twitter Card ─── */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@hindustanionhi" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={pageDescription} />
       <meta name="twitter:image" content={image} />

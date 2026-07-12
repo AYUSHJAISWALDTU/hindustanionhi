@@ -13,6 +13,7 @@ const {
   markDelivered,
 } = require('../controllers/adminOrderController');
 const { protectAdmin } = require('../middleware/adminAuth');
+const { validate, orderStatusSchema } = require('../middleware/validate');
 
 router.use(protectAdmin);
 
@@ -20,7 +21,7 @@ router.get('/requests', getRequests);
 router.get('/', getOrders);
 router.get('/:id/invoice', downloadInvoice);
 router.get('/:id', getOrder);
-router.put('/:id/status', updateOrderStatus);
+router.put('/:id/status', validate(orderStatusSchema), updateOrderStatus);
 router.put('/:id/shipping-status', updateShippingStatus);
 router.put('/:id/mark-delivered', markDelivered);
 router.put('/:id/return-decision', returnDecision);

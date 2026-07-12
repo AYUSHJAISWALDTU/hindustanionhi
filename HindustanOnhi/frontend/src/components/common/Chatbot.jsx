@@ -12,7 +12,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      content: 'Namaste! 🙏 Welcome to HindustanOnhi. I can help you find the perfect ethnic outfit, answer questions about sizes, delivery, offers & more. How can I help you today?',
+      content: 'Namaste! 🙏 Welcome to Odhni. I can help you find the perfect ethnic outfit, answer questions about sizes, delivery, offers & more. How can I help you today?',
     },
   ]);
   const [input, setInput] = useState('');
@@ -100,7 +100,7 @@ export default function Chatbot() {
           {/* Header */}
           <div className="chatbot-header">
             <div>
-              <h3>🪷 HindustanOnhi Assistant</h3>
+              <h3>🪷 Odhni Assistant</h3>
               <div className="subtitle">We typically reply instantly</div>
             </div>
             <button className="chatbot-close" onClick={() => setOpen(false)}>

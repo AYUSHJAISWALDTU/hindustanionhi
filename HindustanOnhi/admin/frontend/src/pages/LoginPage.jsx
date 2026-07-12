@@ -28,7 +28,11 @@ export default function LoginPage() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <h2>🛡️ Hindustan<span>Onhi</span></h2>
+          <img
+            src="/images/odhni-logo.jpg"
+            alt="Odhni - Hindustani Paridhan"
+            className="auth-brand-logo"
+          />
           <p>Admin Control Panel</p>
         </div>
 

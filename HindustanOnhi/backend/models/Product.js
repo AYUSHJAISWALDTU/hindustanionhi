@@ -122,6 +122,19 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    isNewArrival: {
+      type: Boolean,
+      default: false,
+    },
+    isTrending: {
+      type: Boolean,
+      default: false,
+    },
+    productCollection: {
+      type: String,
+      enum: ['festive', 'wedding', 'daily-wear', ''],
+      default: '',
+    },
     isActive: {
       type: Boolean,
       default: true,

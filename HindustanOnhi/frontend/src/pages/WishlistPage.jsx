@@ -11,12 +11,13 @@ import { FiHeart } from 'react-icons/fi';
  * WishlistPage — shows all products the user has wishlisted
  */
 export default function WishlistPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       navigate('/login');
       return;
@@ -26,9 +27,9 @@ export default function WishlistPage() {
         // user.wishlist contains product IDs – fetch full product details
         if (user.wishlist && user.wishlist.length > 0) {
           const ids = user.wishlist.map((id) => (typeof id === 'object' ? id._id : id));
-          const promises = ids.map((id) => api.get(`/products/${id}`).catch(() => null));
+          const promises = ids.map((id) => api.get(`/products/id/${id}`).catch(() => null));
           const results = await Promise.all(promises);
-          setProducts(results.filter(Boolean).map((r) => r.data.data));
+          setProducts(results.filter(Boolean).map((r) => r.data.product));
         } else {
           setProducts([]);
         }
@@ -39,9 +40,9 @@ export default function WishlistPage() {
       }
     };
     fetchWishlist();
-  }, [user, navigate]);
+  }, [user, authLoading, navigate]);
 
-  if (loading) return <Loader />;
+  if (authLoading || loading) return <Loader />;
 
   return (
     <div className="wishlist-page">

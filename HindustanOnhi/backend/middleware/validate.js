@@ -100,7 +100,10 @@ const addressSchema = Joi.object({
 const reviewSchema = Joi.object({
   rating: Joi.number().min(1).max(5).required(),
   title: Joi.string().max(100).optional().allow(''),
-  comment: Joi.string().max(2000).optional().allow(''),
+  comment: Joi.string().max(1000).required().messages({
+    'any.required': 'Please write a review',
+    'string.empty': 'Please write a review',
+  }),
 });
 
 // Order

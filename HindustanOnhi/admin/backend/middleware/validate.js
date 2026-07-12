@@ -82,8 +82,11 @@ const categorySchema = Joi.object({
 
 const orderStatusSchema = Joi.object({
   status: Joi.string()
-    .valid('pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'returned')
+    .valid('processing', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned')
     .required(),
+  trackingNumber: Joi.string().optional().allow(''),
+  courier: Joi.string().optional().allow(''),
+  awbNumber: Joi.string().optional().allow(''),
 });
 
 module.exports = {

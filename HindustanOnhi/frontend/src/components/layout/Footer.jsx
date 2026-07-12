@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
-import { FiInstagram, FiTwitter, FiFacebook, FiYoutube } from 'react-icons/fi';
+import { FiInstagram, FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
+
+const OFFICE_ADDRESS = 'Villa No. A-215, Amarpali Leisure Valley, GH-02, Techno Zone 4, Greater Noida – 201306, Uttar Pradesh, India';
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`;
 
 /**
  * Footer — site-wide footer with brand info, links, and social
@@ -10,17 +13,22 @@ export default function Footer() {
       <div className="footer-grid">
         {/* Brand */}
         <div className="footer-brand">
-          <h3>🪷 Hindustan<span>Onhi</span></h3>
+          <img
+            src="/images/odhni-logo.jpg"
+            alt="Odhni - Hindustani Paridhan"
+            className="footer-logo"
+          />
+          <p className="footer-tagline">Elegance in Every Fold</p>
           <p>
             Celebrating the timeless beauty of Indian ethnic fashion. From handwoven
             sarees to modern kurtis — discover handcrafted pieces that tell a story of tradition
             and elegance. Made in India with love.
           </p>
           <div className="footer-social">
-            <a href="https://www.instagram.com/hindustanionhi" target="_blank" rel="noopener noreferrer" aria-label="Follow Hindustani Odhni on Instagram"><FiInstagram /></a>
-            <a href="https://www.facebook.com/hindustanionhi" target="_blank" rel="noopener noreferrer" aria-label="Follow Hindustani Odhni on Facebook"><FiFacebook /></a>
-            <a href="https://twitter.com/hindustanionhi" target="_blank" rel="noopener noreferrer" aria-label="Follow Hindustani Odhni on Twitter"><FiTwitter /></a>
-            <a href="https://www.youtube.com/@hindustanionhi" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Hindustani Odhni on YouTube"><FiYoutube /></a>
+            <a href="tel:+919910395926" aria-label="Call Odhni at +91 99103 95926"><FiPhone /></a>
+            <a href="mailto:odhni.hindustani2@gmail.com" aria-label="Email Odhni at odhni.hindustani2@gmail.com"><FiMail /></a>
+            <a href="https://www.instagram.com/odhni_hindustani" target="_blank" rel="noopener noreferrer" aria-label="Follow Odhni on Instagram @odhni_hindustani"><FiInstagram /></a>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Odhni's office address in Google Maps"><FiMapPin /></a>
           </div>
         </div>
 
@@ -42,7 +50,7 @@ export default function Footer() {
           <Link to="/shop">Shipping Info</Link>
           <Link to="/shop">Returns &amp; Exchange</Link>
           <Link to="/shop">FAQs</Link>
-          <Link to="/shop">Contact Us</Link>
+          <a href="/#connect">Contact Us</a>
         </nav>
 
         {/* Company */}
@@ -58,7 +66,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Hindustani Odhni. All rights reserved. Made with 🪷 in India.
+        © {new Date().getFullYear()} Odhni – Hindustani Paridhan. All rights reserved. Made with 🪷 in India.
       </div>
     </footer>
   );

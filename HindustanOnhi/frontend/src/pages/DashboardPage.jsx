@@ -49,7 +49,7 @@ const shippingStatusColor = {
 
 /* ─── main component ─── */
 export default function DashboardPage() {
-  const { user, updateProfile, updateAddress, deleteAddress } = useAuth();
+  const { user, loading: authLoading, updateProfile, updateAddress, deleteAddress } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState('orders');
 
@@ -76,10 +76,10 @@ export default function DashboardPage() {
     city: '', state: '', pincode: '', isDefault: false,
   });
 
-  /* redirect if not logged in */
+  /* redirect if not logged in (wait for auth to finish resolving first) */
   useEffect(() => {
-    if (!user) navigate('/login');
-  }, [user, navigate]);
+    if (!authLoading && !user) navigate('/login');
+  }, [user, authLoading, navigate]);
 
   /* fetch orders */
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function DashboardPage() {
     const fetchOrders = async () => {
       try {
         const { data } = await api.get('/orders/my');
-        setOrders(data.data || []);
+        setOrders(data.orders || []);
       } catch {
         toast.error('Failed to load orders');
       } finally {
@@ -104,7 +104,7 @@ export default function DashboardPage() {
     }
   }, [user]);
 
-  if (!user) return <Loader />;
+  if (authLoading || !user) return <Loader />;
 
   /* ───────── handlers ───────── */
   const handleProfileSave = async (e) => {
@@ -259,10 +259,10 @@ export default function DashboardPage() {
                         <p className="item-detail">
                           {item.size && `Size: ${item.size}`}
                           {item.color && ` | Color: ${item.color}`}
-                          {` | Qty: ${item.qty}`}
+                          {` | Qty: ${item.quantity}`}
                         </p>
                       </div>
-                      <span className="item-price">{formatPrice(item.price * item.qty)}</span>
+                      <span className="item-price">{formatPrice(item.price * item.quantity)}</span>
                     </div>
                   ))}
                 </div>

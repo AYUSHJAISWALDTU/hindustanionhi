@@ -49,7 +49,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);
-    toast.success('Welcome to HindustanOnhi! 🪷');
+    toast.success('Welcome to Odhni! 🪷');
     return data;
   };
 
@@ -116,8 +116,8 @@ export function AuthProvider({ children }) {
   }, [wishlist]);
 
   // Addresses
-  const updateAddress = async (addressData) => {
-    const { data } = await API.put('/auth/address', addressData);
+  const updateAddress = async (addressData, addressId) => {
+    const { data } = await API.put('/auth/address', addressId ? { ...addressData, addressId } : addressData);
     setUser((prev) => ({ ...prev, addresses: data.addresses }));
     toast.success('Address saved!');
     return data;

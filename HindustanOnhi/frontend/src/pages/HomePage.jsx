@@ -5,6 +5,7 @@ import API from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
 import Loader from '../components/common/Loader';
 import SEO from '../components/common/SEO';
+import ConnectSection from '../components/sections/ConnectSection';
 
 /**
  * HomePage — hero banner, categories, featured products, offers, features
@@ -195,6 +196,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* ===== CONNECT / FOUNDER ===== */}
+      <ConnectSection />
 
       {/* ===== NEWSLETTER / CTA ===== */}
       <section style={{
